@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  formula:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: Homebrew/actions/setup-homebrew@main
+
+      - name: Style
+        run: brew style Formula/
+
+      # The formula pins the npm tarball by checksum; a stale checksum breaks
+      # every install, so check it against the published file.
+      - name: Checksum matches the published tarball
+        run: |
+          for f in Formula/*.rb; do
+            url=$(ruby -ne 'puts $1 if /^\s*url "([^"]+)"/' "$f")
+            want=$(ruby -ne 'puts $1 if /^\s*sha256 "([^"]+)"/' "$f")
+            got=$(curl -fsSL "$url" | sha256sum | cut -d' ' -f1)
+            if [ "$got" != "$want" ]; then
+              echo "::error file=$f::sha256 is $want but the tarball at $url hashes to $got"
+              exit 1
+            fi
+            echo "$f: checksum OK"
+          done
