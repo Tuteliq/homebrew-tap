@@ -2,7 +2,7 @@ class Tuteliq < Formula
   desc "AI-powered child safety analysis from your terminal"
   homepage "https://tuteliq.ai"
   url "https://registry.npmjs.org/@tuteliq/cli/-/cli-2.1.0.tgz"
-  sha256 "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"
+  sha256 "9279f8d2e2d1d645159b3de4b9e8fc84a5775e32be1c4738cfdadbde0299866d"
   license "MIT"
 
   depends_on "node"
